@@ -1,0 +1,56 @@
+# Starter pipeline
+# Start with a minimal pipeline that you can customize to build and deploy your code.
+# Add steps that build, run tests, deploy, and more:
+# https://aka.ms/yaml
+
+
+trigger:
+  branches:
+    include:
+      - main
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+variables:
+  buildConfiguration: 'Release'
+
+stages:
+
+# BUILD
+- stage: Build
+  displayName: 'Build Nexus Application'
+  jobs:
+  - job: Build
+    displayName: 'Restore and Build'
+    steps:
+
+    - task: UseDotNet@2
+      displayName: 'Install .NET 8 SDK'
+      inputs:
+        packageType: 'sdk'
+        version: '8.x'
+
+    - script: dotnet restore NexusManagementSystem.sln
+      displayName: 'Restore NuGet Packages'
+
+    - script: dotnet build NexusManagementSystem.sln --configuration $(buildConfiguration) --no-restore
+      displayName: 'Build Solution'
+
+# TEST
+- stage: Test
+  displayName: 'Test Nexus Application'
+  dependsOn: Build
+  jobs:
+  - job: Test
+    displayName: 'Run Automated Tests'
+    steps:
+
+    - task: UseDotNet@2
+      displayName: 'Install .NET 8 SDK'
+      inputs:
+        packageType: 'sdk'
+        version: '8.x'
+
+    - script: dotnet test tests/Nexus.Tests/Nexus.Tests.csproj --configuration $(buildConfiguration)
+      displayName: 'Run Nexus Unit Tests'
