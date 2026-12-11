@@ -1,0 +1,84 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>@ViewData["Title"] - Nexus</title>
+
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+
+<body>
+
+    <header class="topbar">
+
+        <a class="brand"
+           asp-controller="Home"
+           asp-action="Index">
+            NEXUS
+            <small>MANAGEMENT</small>
+        </a>
+
+        <nav>
+
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <a asp-controller="Home" asp-action="Index">
+                    Dashboard
+                </a>
+
+                <a asp-controller="Products" asp-action="Index">
+                    Products
+                </a>
+
+                @if (User.IsInRole("SystemAdmin") ||
+                     User.IsInRole("QAManager") ||
+                     User.IsInRole("Inspector"))
+                {
+                    <a asp-controller="Inspections" asp-action="Index">
+                        Inspections
+                    </a>
+                }
+
+                @if (User.IsInRole("FloorManager"))
+                {
+                    <a asp-controller="Photos" asp-action="Upload">
+                        Floor photos
+                    </a>
+                }
+
+                <form asp-controller="Account"
+                      asp-action="Logout"
+                      method="post">
+
+                    <button class="navbutton" type="submit">
+                        Sign out
+                    </button>
+
+                </form>
+            }
+
+        </nav>
+
+    </header>
+
+    <main class="container">
+
+        @if (TempData["Message"] is string message)
+        {
+            <div class="success">@message</div>
+        }
+
+        @RenderBody()
+
+    </main>
+
+    <footer>
+        Nexus Management System · Electronics retail operations
+    </footer>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

@@ -1,0 +1,39 @@
+﻿@{
+    ViewData["Title"] = "Floor photos";
+}
+
+<section class="panel formpanel">
+
+    <p class="eyebrow">FLOOR MANAGEMENT</p>
+
+    <h1>Upload floor photo</h1>
+
+    <p class="muted">
+        Access is restricted to approved Floor Manager accounts.
+    </p>
+
+    <div asp-validation-summary="All"
+         class="error">
+    </div>
+
+    <form asp-action="Upload"
+          method="post"
+          enctype="multipart/form-data">
+
+        <label for="photo">
+            Photo (JPEG, PNG or WebP, max 10 MB)
+        </label>
+
+        <input id="photo"
+               name="photo"
+               type="file"
+               accept="image/jpeg,image/png,image/webp"
+               required />
+
+        <button class="primary" type="submit">
+            Upload photo
+        </button>
+
+    </form>
+
+</section>

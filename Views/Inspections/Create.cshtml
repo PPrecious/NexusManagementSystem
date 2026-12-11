@@ -1,0 +1,56 @@
+﻿@model Inspection
+
+@{
+    ViewData["Title"] = "New inspection";
+}
+
+<section class="panel formpanel">
+
+    <p class="eyebrow">QUALITY CONTROL</p>
+
+    <h1>New inspection</h1>
+
+    <form asp-action="Create" method="post">
+
+        <label asp-for="ProductId">
+            Product
+        </label>
+
+        <select asp-for="ProductId">
+
+            <option value="">
+                General inspection
+            </option>
+
+            @foreach (var product in
+                (IEnumerable<Product>)ViewBag.Products)
+            {
+                <option value="@product.Id">
+                    @product.SKU — @product.Name
+                </option>
+            }
+
+        </select>
+
+        <label asp-for="InspectorName"></label>
+        <input asp-for="InspectorName" />
+
+        <label asp-for="Result"></label>
+
+        <select asp-for="Result">
+            <option>Pending</option>
+            <option>Passed</option>
+            <option>Failed</option>
+            <option>Needs Review</option>
+        </select>
+
+        <label asp-for="Notes"></label>
+        <textarea asp-for="Notes" rows="5"></textarea>
+
+        <button class="primary" type="submit">
+            Save inspection
+        </button>
+
+    </form>
+
+</section>

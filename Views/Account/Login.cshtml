@@ -1,0 +1,98 @@
+﻿
+@model NexusManagementSystem.Models.LoginInput
+
+@{
+    ViewData["Title"] = "Sign in";
+}
+
+<div class="loginwrap">
+
+    <form asp-controller="Account"
+          asp-action="Login"
+          method="post"
+          class="login panel">
+
+        @Html.AntiForgeryToken()
+
+        <!-- Preserve the return URL -->
+        <input type="hidden"
+               name="returnUrl"
+               value="@ViewBag.ReturnUrl" />
+
+        <!-- Branding -->
+        <p class="eyebrow">NEXUS MANAGEMENT</p>
+
+        <h1>Welcome back</h1>
+
+        <p class="muted">
+            Sign in with your assigned account.
+        </p>
+
+        <!-- General validation messages -->
+        <div asp-validation-summary="ModelOnly"
+             class="error">
+        </div>
+
+        <!-- Username -->
+        <div class="form-group">
+
+            <label asp-for="Username">
+                Username
+            </label>
+
+            <input asp-for="Username"
+                   class="form-control"
+                   placeholder="Enter your username"
+                   autocomplete="username"
+                   autofocus />
+
+            <span asp-validation-for="Username"
+                  class="error">
+            </span>
+
+        </div>
+
+        <!-- Password -->
+        <div class="form-group">
+
+            <label asp-for="Password">
+                Password
+            </label>
+
+            <input asp-for="Password"
+                   type="password"
+                   class="form-control"
+                   placeholder="Enter your password"
+                   autocomplete="current-password" />
+
+            <span asp-validation-for="Password"
+                  class="error">
+            </span>
+
+        </div>
+
+        <!-- Remember me -->
+        <div class="form-group remember">
+
+            <label asp-for="RememberMe">
+                <input asp-for="RememberMe" />
+                Remember me
+            </label>
+
+        </div>
+
+        <!-- Submit -->
+        <button class="primary"
+                type="submit">
+            Sign in
+        </button>
+
+    </form>
+
+</div>
+
+@section Scripts {
+
+    <partial name="_ValidationScriptsPartial" />
+
+}

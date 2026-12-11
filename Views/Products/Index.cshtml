@@ -1,0 +1,82 @@
+﻿@model IEnumerable<Product>
+
+@{
+    ViewData["Title"] = "Products";
+}
+
+<div class="heading">
+
+    <div>
+        <p class="eyebrow">INVENTORY</p>
+
+        <h1>Products</h1>
+
+        <p class="muted">
+            Electronics catalogue and stock.
+        </p>
+    </div>
+
+    @if (User.IsInRole("SystemAdmin") ||
+         User.IsInRole("QAManager"))
+    {
+        <a class="primary" asp-action="Create">
+            Add product
+        </a>
+    }
+
+</div>
+
+<form method="get" class="search">
+
+    <input name="search"
+           value="@Context.Request.Query["search"]"
+           placeholder="Search SKU, name or brand" />
+
+    <button class="secondary" type="submit">
+        Search
+    </button>
+
+</form>
+
+<section class="panel tablewrap">
+
+    <table>
+
+        <thead>
+            <tr>
+                <th>SKU</th>
+                <th>Name</th>
+                <th>Brand</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Stock</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            @foreach (var product in Model)
+            {
+                <tr>
+
+                    <td>@product.SKU</td>
+                    <td>@product.Name</td>
+                    <td>@product.Brand</td>
+                    <td>@product.Category</td>
+
+                    <td>
+                        R @product.UnitPrice.ToString("N2")
+                    </td>
+
+                    <td class="@(product.StockQuantity <= product.ReorderLevel ? "low" : "")">
+                        @product.StockQuantity
+                    </td>
+
+                </tr>
+            }
+
+        </tbody>
+
+    </table>
+
+</section>

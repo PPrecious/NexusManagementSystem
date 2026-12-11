@@ -1,0 +1,106 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="heading">
+
+    <div>
+        <p class="eyebrow">OVERVIEW</p>
+
+        <h1>
+            Welcome, @User.Identity?.Name
+        </h1>
+
+        <p class="muted">
+            Your store operations at a glance.
+        </p>
+    </div>
+
+</div>
+
+<section class="stats">
+
+    <article>
+        <span>Products</span>
+        <strong>@ViewBag.ProductCount</strong>
+        <small>Catalogue items</small>
+    </article>
+
+    <article>
+        <span>Low stock</span>
+        <strong>@ViewBag.LowStockCount</strong>
+        <small>At or below reorder level</small>
+    </article>
+
+    <article>
+        <span>Pending inspections</span>
+        <strong>@ViewBag.PendingInspections</strong>
+        <small>Awaiting review</small>
+    </article>
+
+</section>
+
+<section class="panel">
+
+    <div class="heading">
+        <h2>Recent inspections</h2>
+
+        <a asp-controller="Inspections"
+           asp-action="Index">
+            View all
+        </a>
+    </div>
+
+    @if (((IEnumerable<Inspection>)ViewBag.RecentInspections).Any())
+    {
+        <div class="tablewrap">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Inspector</th>
+                        <th>Result</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @foreach (var item in
+                        (IEnumerable<Inspection>)ViewBag.RecentInspections)
+                    {
+                        <tr>
+
+                            <td>
+                                @(item.Product?.Name ?? "General")
+                            </td>
+
+                            <td>@item.InspectorName</td>
+
+                            <td>@item.Result</td>
+
+                            <td>
+                                @item.InspectedUtc
+                                    .ToLocalTime()
+                                    .ToString("dd MMM yyyy")
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+    }
+    else
+    {
+        <p class="muted">
+            No inspections recorded yet.
+        </p>
+    }
+
+</section>

@@ -1,0 +1,66 @@
+﻿@model IEnumerable<Inspection>
+
+@{
+    ViewData["Title"] = "Inspections";
+}
+
+<div class="heading">
+
+    <div>
+        <p class="eyebrow">QUALITY CONTROL</p>
+
+        <h1>Inspections</h1>
+
+        <p class="muted">
+            Product quality checks and outcomes.
+        </p>
+    </div>
+
+    <a class="primary" asp-action="Create">
+        New inspection
+    </a>
+
+</div>
+
+<section class="panel tablewrap">
+
+    <table>
+
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th>Inspector</th>
+                <th>Result</th>
+                <th>Notes</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            @foreach (var item in Model)
+            {
+                <tr>
+
+                    <td>
+                        @(item.Product?.Name ?? "General")
+                    </td>
+
+                    <td>@item.InspectorName</td>
+                    <td>@item.Result</td>
+                    <td>@item.Notes</td>
+
+                    <td>
+                        @item.InspectedUtc
+                            .ToLocalTime()
+                            .ToString("dd MMM yyyy")
+                    </td>
+
+                </tr>
+            }
+
+        </tbody>
+
+    </table>
+
+</section>
